@@ -4,7 +4,7 @@ This is a solution to the [Order Summary Component challenge on Frontend Mentor]
 
 ### Screenshot
 
-![Order Summary Component Screenshot](./preview.jpg)
+![Order Summary Component Screenshot](./screenshot.png)
 
 ## Table of contents
 
