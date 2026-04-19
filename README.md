@@ -1,104 +1,211 @@
-# Frontend Mentor - Order summary card
+# Frontend Mentor - Order Summary Component Solution
 
-![Design preview for the Order summary card coding challenge](preview.jpg)
+This is a solution to the [Order Summary Component challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/order-summary-component-QlSeEVJfn).
 
-## Welcome! 👋
+### Screenshot
 
-Thanks for checking out this front-end coding challenge.
+![Order Summary Component Screenshot](./preview.jpg)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Table of contents
 
-**To do this challenge, you need a basic understanding of HTML and CSS.**
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+- [Author](#author)
 
-## The challenge
+---
 
-Your challenge is to build out this order summary card component and get it looking as close to the design as possible.
+## Overview
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+### The challenge
 
-Your users should be able to:
+Users should be able to:
 
-- See hover states for interactive elements
+- View the optimal layout for the card on desktop screen sizes
+- See hover states for interactive elements (Change link, Proceed to Payment button, Cancel Order link)
 
-### Want some support on the challenge? 
+### Links
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+- Solution URL: [GitHub](https://github.com/Ismail-SWE/order-summary-component)
+- Live Site URL: [GitHub Pages](https://ismail-swe.github.io/order-summary-component)
 
-## Where to find everything
+---
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design.
+## My process
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`.
+### Built with
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+- Semantic HTML5 markup
+- CSS3
+- Flexbox
+- Google Fonts (Red Hat Display)
+- BEM methodology
+- CSS hover transitions
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+### What I learned
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+#### 1. `<button>` vs `<a>`
 
-## Using AI coding assistants
+I learned when to use `<a>` vs `<button>`. Links (`<a>`) are for navigation to another page, while buttons (`<button>`) are for actions like submitting a form or triggering JavaScript. Using the correct element improves accessibility and SEO.
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+```html
+<!-- Navigates to payment page — use <a> -->
+<a class="btn--primary" href="#">Proceed to Payment</a>
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+<!-- Navigates to cancel page — use <a> -->
+<a class="btn--ghost" href="#">Cancel Order</a>
+```
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+#### 2. `min-height: 100vh` vs `min-height: 100%`
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+`100%` is relative to the parent element's height, which requires the parent to also have an explicit height set. `100vh` directly equals the full height of the viewport, making it much more reliable for full-page centering.
 
-## Building your project
+```css
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+```
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+#### 3. `overflow: hidden` on the card
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+Without `overflow: hidden`, the hero image overflows the card's rounded corners. Setting it on the card clips any child element that goes beyond the border radius.
 
-## Deploying your project
+```css
+.card {
+  border-radius: 20px;
+  overflow: hidden;
+}
+```
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+#### 4. `display: block` on images
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+`<img>` is an inline element by default, which leaves a small gap (4–5px) below it. Setting `display: block` removes that unwanted space.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+```css
+.card__hero {
+  width: 100%;
+  display: block;
+}
+```
 
-## Create a custom `README.md`
+#### 5. `margin-right: auto` trick in Flexbox
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+When three elements are in a row, setting `margin-right: auto` on the middle element pushes all available space to its right side. This keeps the first and second elements close together while pushing the third element to the far right.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+```css
+/* Result: [img] --gap-- [plan__info] <---free space---> [Change] */
+.plan__info {
+  margin-right: auto;
+}
+```
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+#### 6. BEM Methodology
 
-## Submitting your solution
+BEM (Block Element Modifier) is a naming convention that makes CSS more readable and maintainable.
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+```css
+.card {}          /* block */
+.card__body {}    /* block__element */
+.card__title {}   /* block__element */
+.btn--primary {}  /* block--modifier */
+.btn--ghost {}    /* block--modifier */
+```
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+#### 7. CSS `transition` and `cursor: pointer`
 
-## Sharing your solution
+`transition` makes hover effects smooth instead of instant. `cursor: pointer` should be placed on the base class, not inside `:hover`, so the pointer cursor appears as soon as the user moves over the element.
 
-There are multiple places you can share your solution:
+```css
+.btn--primary {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+.btn--primary:hover {
+  background-color: hsl(245, 75%, 40%);
+}
+```
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+#### 8. When to use `rem` vs `px`
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+- `font-size`, `padding`, `gap` → `rem` — scales with the user's browser font size setting (better accessibility)
+- `border-radius`, `box-shadow`, `width` → `px` — stays fixed regardless of font size
 
-## Got feedback for us?
+```css
+.card__title {
+  font-size: 1.75rem;  /* 28px */
+}
+.card__body {
+  padding: 3rem;       /* 48px */
+  gap: 1.5rem;         /* 24px */
+}
+.card {
+  width: 450px;        /* px — stays fixed */
+  border-radius: 20px; /* px — stays fixed */
+}
+```
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+#### 9. Google Fonts — `preconnect` and `Full axis`
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+`preconnect` tells the browser to establish a connection to the font server early, which speeds up font loading. Selecting `Full axis` loads all weights from 300 to 900 in a single request, so there's no need to select them individually.
 
-**Have fun building!** 🚀
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+```
+
+#### 10. Unitless `line-height` is preferred
+
+Using a unitless value for `line-height` is recommended because it scales proportionally with the font size of each element, avoiding unexpected inheritance issues.
+
+```css
+line-height: 1.65;   /* recommended */
+line-height: 165%;   /* can cause inheritance issues */
+```
+
+#### 11. `background-position` for precise background placement
+
+When using `background-size: cover`, the background image fills the entire viewport but may not be positioned where you want it. `background-position` takes two values — horizontal and vertical — to control exactly where the image sits. A negative vertical value shifts the image upward.
+
+```css
+body {
+  background-image: url("./images/pattern-background-desktop.svg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center -200px; /* horizontally centered, shifted 200px up */
+}
+```
+
+### Continued development
+
+In future projects, I want to focus on:
+
+- **Responsive design** — using media queries to adapt layouts for different screen sizes
+- **CSS custom properties** — managing colors and spacing with CSS variables
+- **Accessibility** — learning more about ARIA roles and keyboard navigation
+- **SCSS** — practicing nesting, variables, and mixins in real projects
+
+### Useful resources
+
+- [Google Fonts](https://fonts.google.com) - For loading the Red Hat Display font family
+- [Frontend Mentor](https://www.frontendmentor.io) - For providing the design and challenge
+- [MDN Web Docs - Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout) - Helped me understand Flexbox deeply
+- [MDN Web Docs - CSS units](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units) - Helped me understand the difference between `rem`, `px`, and `vh`
+- [MDN Web Docs - background-position](https://developer.mozilla.org/en-US/docs/Web/CSS/background-position) - Helped me position the background image correctly
+
+---
+
+## Author
+
+- Frontend Mentor - [@Ismail-SWE](https://www.frontendmentor.io/profile/Ismail-SWE)
+- GitHub - [@Ismail-SWE](https://github.com/Ismail-SWE)
